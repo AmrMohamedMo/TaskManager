@@ -1,0 +1,17 @@
+{
+  "name": "taskmanager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack task management app (MERN)",
+  "scripts": {
+    "format": "prettier --write .",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3"
+  }
+}
