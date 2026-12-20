@@ -1,0 +1,316 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Details — TaskManager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3525CD',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2DFFF',
+        'on-secondary-container': '#140F54',
+        'tertiary': '#7E3000',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCC',
+        'on-tertiary-container': '#351000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'info': '#2151DA',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCE1FF',
+        'on-info-container': '#001551',
+        'background': '#FCF8FF',
+        'on-background': '#1B1B24',
+        'surface': '#FCF8FF',
+        'surface-dim': '#DCD8E5',
+        'surface-bright': '#FCF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2FF',
+        'surface-container': '#F0ECF9',
+        'surface-container-high': '#EAE6F4',
+        'surface-container-highest': '#E4E1EE',
+        'on-surface': '#1B1B24',
+        'surface-variant': '#E3E0F4',
+        'on-surface-variant': '#464555',
+        'outline': '#777587',
+        'outline-variant': '#C7C4D8',
+        'inverse-surface': '#302F39',
+        'inverse-on-surface': '#F3EFFC',
+        'inverse-primary': '#C3C0FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop {
+      background-color: rgba(27, 27, 36, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">TaskManager</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="#dashboard" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Dashboard</a>
+            <a href="#tasks" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-secondary-container text-on-secondary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Tasks</a>
+            <a href="#categories" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Categories</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative">
+            <button id="user-menu-btn" type="button" aria-expanded="false" aria-haspopup="menu" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded hover:bg-surface-container-low cursor-pointer">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">AA</span>
+              <span class="hidden sm:inline font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ahmed</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+            <div id="user-menu-dropdown" role="menu" hidden class="absolute right-0 mt-gutter-xs w-48 rounded-md bg-surface-container-lowest border border-outline-variant shadow-lg py-gutter-xs z-40">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-variant">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ahmed Ali</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ahmed@taskmanager.app</p>
+              </div>
+              <a href="#profile" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">person</span>
+                <span data-design-text-token="body-md">Profile</span>
+              </a>
+              <button type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-md text-error hover:bg-error-container cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md">Log out</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="mobile-nav-btn" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-4xl w-full mx-auto px-page-margin pt-gutter-xl pb-24 flex flex-col gap-gutter-lg">
+
+      <div>
+        <a href="#tasks" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-on-surface-variant hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to tasks</span>
+        </a>
+      </div>
+
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <header class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-md pb-gutter-lg border-b border-outline-variant">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                <span class="material-symbols-outlined text-label-sm" aria-hidden="true">warning</span>
+                <span data-design-text-token="label-sm">Overdue</span>
+              </span>
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">
+                <span data-design-text-token="label-md">High priority</span>
+              </span>
+            </div>
+            <h1 class="font-headline text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Finish Q4 financial report</h1>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs min-w-[160px]">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status</span>
+            <select id="detail-status-select" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm font-label text-label-lg text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="To do">To do</option>
+              <option value="In progress" selected>In progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </label>
+        </header>
+
+        <!-- Metadata Grid -->
+        <dl class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md p-gutter-md rounded bg-surface-container-low">
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Category</dt>
+            <dd class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Work</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Due date</dt>
+            <dd class="font-label text-label-lg text-error tabular-nums" data-design-text-token="label-lg">Dec 15, 2026</dd>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Created</dt>
+            <dd class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">Dec 08, 2026</dd>
+          </div>
+        </dl>
+
+        <!-- Description -->
+        <section class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Description</h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Compile Q4 revenue and expense figures from the accounting sheet, verify contractor invoices, and export the final summary deck before the leadership review.
+          </p>
+        </section>
+
+        <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-lg border-t border-outline-variant">
+          <button id="delete-detail-btn" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-error text-on-error font-label text-label-lg hover:opacity-90 cursor-pointer">
+            <span data-design-text-token="label-lg">Delete task</span>
+          </button>
+
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container cursor-pointer">
+            <span data-design-text-token="label-lg">Edit task</span>
+          </button>
+        </footer>
+      </article>
+
+    </main>
+
+    <!-- Delete Confirmation Modal -->
+    <dialog id="delete-detail-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-detail-title" aria-describedby="delete-detail-body" class="w-full max-w-md rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-xl text-on-surface">
+      <header class="pb-gutter-sm">
+        <h2 id="delete-detail-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Delete this task?</h2>
+      </header>
+      <div id="delete-detail-body" class="pb-gutter-md">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">This task will be permanently removed.</p>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-delete-detail" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low cursor-pointer">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="confirm-delete-detail" type="button" class="px-gutter-md py-gutter-sm rounded bg-error text-on-error font-label text-label-lg hover:opacity-90 cursor-pointer">
+          <span data-design-text-token="label-lg">Delete task</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Toast -->
+    <div id="toast" role="status" hidden class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-gutter-md py-gutter-sm rounded shadow-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-title-md text-inverse-primary" aria-hidden="true">check_circle</span>
+      <span id="toast-message" class="font-label text-label-lg" data-design-text-token="label-lg">Status updated</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const statusSelect = document.getElementById('detail-status-select');
+      const deleteBtn = document.getElementById('delete-detail-btn');
+      const deleteModal = document.getElementById('delete-detail-modal');
+      const cancelDelete = document.getElementById('cancel-delete-detail');
+      const confirmDelete = document.getElementById('confirm-delete-detail');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 2400);
+      }
+
+      statusSelect.addEventListener('change', () => showToast('Status updated to ' + statusSelect.value));
+      deleteBtn.addEventListener('click', () => deleteModal.showModal());
+      cancelDelete.addEventListener('click', () => deleteModal.close());
+      confirmDelete.addEventListener('click', () => {
+        deleteModal.close();
+        showToast('Task deleted');
+      });
+    })();
+  </script>
+
+
+</body></html>

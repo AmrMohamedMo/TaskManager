@@ -1,0 +1,557 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tasks — TaskManager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#3525CD',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#4F46E5',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#58579B',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E2DFFF',
+        'on-secondary-container': '#140F54',
+        'tertiary': '#7E3000',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCC',
+        'on-tertiary-container': '#351000',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006D30',
+        'on-success': '#FFFFFF',
+        'success-container': '#C5FFCA',
+        'on-success-container': '#00210A',
+        'warning': '#9B4500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDBCA',
+        'on-warning-container': '#331200',
+        'info': '#2151DA',
+        'on-info': '#FFFFFF',
+        'info-container': '#DCE1FF',
+        'on-info-container': '#001551',
+        'background': '#FCF8FF',
+        'on-background': '#1B1B24',
+        'surface': '#FCF8FF',
+        'surface-dim': '#DCD8E5',
+        'surface-bright': '#FCF8FF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F2FF',
+        'surface-container': '#F0ECF9',
+        'surface-container-high': '#EAE6F4',
+        'surface-container-highest': '#E4E1EE',
+        'on-surface': '#1B1B24',
+        'surface-variant': '#E3E0F4',
+        'on-surface-variant': '#464555',
+        'outline': '#777587',
+        'outline-variant': '#C7C4D8',
+        'inverse-surface': '#302F39',
+        'inverse-on-surface': '#F3EFFC',
+        'inverse-primary': '#C3C0FF',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    dialog::backdrop {
+      background-color: rgba(27, 27, 36, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-6xl mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-xl">
+          <a href="#dashboard" class="flex items-center gap-gutter-sm text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">task_alt</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">TaskManager</span>
+          </a>
+
+          <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="#dashboard" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Dashboard</a>
+            <a href="#tasks" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-secondary-container text-on-secondary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Tasks</a>
+            <a href="#categories" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Categories</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative">
+            <button id="user-menu-btn" type="button" aria-expanded="false" aria-haspopup="menu" class="inline-flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+              <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md" data-design-text-token="label-md">AA</span>
+              <span class="hidden sm:inline font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Ahmed</span>
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="user-menu-dropdown" role="menu" hidden class="absolute right-0 mt-gutter-xs w-48 rounded-md bg-surface-container-lowest border border-outline-variant shadow-lg py-gutter-xs z-40">
+              <div class="px-gutter-md py-gutter-sm border-b border-outline-variant">
+                <p class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Ahmed Ali</p>
+                <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">ahmed@taskmanager.app</p>
+              </div>
+              <a href="#profile" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-md text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">person</span>
+                <span data-design-text-token="body-md">Profile</span>
+              </a>
+              <button type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-md py-gutter-sm font-body text-body-md text-error hover:bg-error-container transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md">Log out</span>
+              </button>
+            </div>
+          </div>
+
+          <button id="mobile-nav-btn" type="button" aria-label="Open navigation menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin pt-gutter-xl pb-24 flex flex-col gap-gutter-lg">
+
+      <!-- Page Header -->
+      <section aria-labelledby="tasks-heading" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="tasks-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Tasks</h1>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">37 total tasks across 3 categories</p>
+        </div>
+
+        <button id="open-new-task-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 transition-colors duration-state-change cursor-pointer self-start sm:self-auto">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">New task</span>
+        </button>
+      </section>
+
+      <!-- Search, Filter & Sort Toolbar -->
+      <section aria-label="Search and filter tasks" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-end">
+          <!-- Search -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="md:col-span-5 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Search</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-title-lg text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="search-tasks-input" type="search" placeholder="Search by title or description..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-gutter-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <!-- Status -->
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Status</span>
+            <select id="filter-status" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="all">All</option>
+              <option value="To do">To do</option>
+              <option value="In progress">In progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </label>
+
+          <!-- Priority -->
+          <label class="md:col-span-2 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Priority</span>
+            <select id="filter-priority" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="all">All</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+
+          <!-- Category -->
+          <label class="md:col-span-3 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Category</span>
+            <select id="filter-category" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-sm font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              <option value="all">All</option>
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <label class="inline-flex items-center gap-gutter-sm">
+              <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Sort by</span>
+              <select id="sort-by" class="rounded border border-outline-variant bg-surface-container-lowest px-gutter-sm py-gutter-xs font-body text-body-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <option value="dueDate">Due date</option>
+                <option value="priority">Priority</option>
+                <option value="createdAt">Created date</option>
+              </select>
+            </label>
+
+            <label class="inline-flex items-center gap-gutter-sm cursor-pointer">
+              <input id="filter-overdue" type="checkbox" class="rounded border-outline text-primary focus:ring-primary">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Overdue only</span>
+            </label>
+          </div>
+
+          <button id="clear-filters-btn" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-primary font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-md">Clear filters</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Task Rows -->
+      <section aria-label="Task list" class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant" id="tasks-table">
+        <!-- Row 1 -->
+        <div class="task-row p-gutter-md sm:px-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change" data-status="In progress" data-priority="High" data-category="Work" data-overdue="true">
+          <div class="flex items-start md:items-center gap-gutter-md">
+            <button type="button" aria-label="Toggle task status" class="task-toggle mt-0.5 md:mt-0 inline-flex items-center justify-center w-5 h-5 rounded border border-outline text-on-primary hover:border-primary cursor-pointer" data-done="false">
+              <span class="material-symbols-outlined text-label-md hidden" aria-hidden="true">check</span>
+            </button>
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <a href="#task-details" class="task-title font-title text-title-md text-on-surface hover:text-primary hover:underline" data-design-text-token="title-md">Finish Q4 financial report</a>
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" aria-hidden="true">warning</span>
+                  <span data-design-text-token="label-sm">Overdue</span>
+                </span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Due Dec 15 · Work</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between md:justify-end gap-gutter-sm pl-8 md:pl-0">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">
+                <span data-design-text-token="label-md">High</span>
+              </span>
+              <span data-component-id="badge-info" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container font-label text-label-md">
+                <span data-design-text-token="label-md">In progress</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="edit-task-btn px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Edit</span>
+              </button>
+              <button type="button" class="delete-task-btn px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="task-row p-gutter-md sm:px-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change" data-status="To do" data-priority="Medium" data-category="Work" data-overdue="false">
+          <div class="flex items-start md:items-center gap-gutter-md">
+            <button type="button" aria-label="Toggle task status" class="task-toggle mt-0.5 md:mt-0 inline-flex items-center justify-center w-5 h-5 rounded border border-outline text-on-primary hover:border-primary cursor-pointer" data-done="false">
+              <span class="material-symbols-outlined text-label-md hidden" aria-hidden="true">check</span>
+            </button>
+            <div class="flex flex-col gap-gutter-xs">
+              <a href="#task-details" class="task-title font-title text-title-md text-on-surface hover:text-primary hover:underline" data-design-text-token="title-md">Call packaging supplier</a>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Due today · Dec 18 · Work</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between md:justify-end gap-gutter-sm pl-8 md:pl-0">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">
+                <span data-design-text-token="label-md">Medium</span>
+              </span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">
+                <span data-design-text-token="label-md">To do</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="edit-task-btn px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Edit</span>
+              </button>
+              <button type="button" class="delete-task-btn px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="task-row p-gutter-md sm:px-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change" data-status="To do" data-priority="Low" data-category="Personal" data-overdue="false">
+          <div class="flex items-start md:items-center gap-gutter-md">
+            <button type="button" aria-label="Toggle task status" class="task-toggle mt-0.5 md:mt-0 inline-flex items-center justify-center w-5 h-5 rounded border border-outline text-on-primary hover:border-primary cursor-pointer" data-done="false">
+              <span class="material-symbols-outlined text-label-md hidden" aria-hidden="true">check</span>
+            </button>
+            <div class="flex flex-col gap-gutter-xs">
+              <a href="#task-details" class="task-title font-title text-title-md text-on-surface hover:text-primary hover:underline" data-design-text-token="title-md">Buy weekly groceries</a>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No due date · Personal</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between md:justify-end gap-gutter-sm pl-8 md:pl-0">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">
+                <span data-design-text-token="label-md">Low</span>
+              </span>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-variant text-on-surface-variant font-label text-label-md">
+                <span data-design-text-token="label-md">To do</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="edit-task-btn px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Edit</span>
+              </button>
+              <button type="button" class="delete-task-btn px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 4: Done -->
+        <div class="task-row p-gutter-md sm:px-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md hover:bg-surface-container-low transition-colors duration-state-change" data-status="Done" data-priority="High" data-category="Study" data-overdue="false">
+          <div class="flex items-start md:items-center gap-gutter-md">
+            <button type="button" aria-label="Toggle task status" class="task-toggle mt-0.5 md:mt-0 inline-flex items-center justify-center w-5 h-5 rounded border border-primary bg-primary text-on-primary cursor-pointer" data-done="true">
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">check</span>
+            </button>
+            <div class="flex flex-col gap-gutter-xs">
+              <a href="#task-details" class="task-title font-title text-title-md text-on-surface-variant line-through hover:text-primary" data-design-text-token="title-md">Submit database schema assignment</a>
+              <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Due Dec 14 · Study</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between md:justify-end gap-gutter-sm pl-8 md:pl-0">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container font-label text-label-md">
+                <span data-design-text-token="label-md">High</span>
+              </span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-md">
+                <span data-design-text-token="label-md">Done</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" class="edit-task-btn px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Edit</span>
+              </button>
+              <button type="button" class="delete-task-btn px-gutter-sm py-gutter-xs rounded text-error hover:bg-error-container font-label text-label-md cursor-pointer">
+                <span data-design-text-token="label-md">Delete</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pagination -->
+      <nav aria-label="Pagination" class="flex flex-col sm:flex-row items-center justify-between gap-gutter-md">
+        <p class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">Showing 1 to 4 of 37 tasks</p>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" disabled class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface-variant opacity-50 cursor-not-allowed" aria-label="Previous page">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_left</span>
+          </button>
+          <button type="button" aria-current="page" class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md tabular-nums" data-design-text-token="label-md">1</button>
+          <button type="button" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-md tabular-nums cursor-pointer" data-design-text-token="label-md">2</button>
+          <button type="button" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-md tabular-nums cursor-pointer" data-design-text-token="label-md">3</button>
+          <button type="button" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-md tabular-nums cursor-pointer" data-design-text-token="label-md">4</button>
+          <button type="button" class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low cursor-pointer" aria-label="Next page">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chevron_right</span>
+          </button>
+        </div>
+      </nav>
+
+    </main>
+
+    <!-- Delete Task Confirmation Modal -->
+    <dialog id="delete-task-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="delete-task-title" aria-describedby="delete-task-body" class="w-full max-w-md rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg shadow-xl text-on-surface">
+      <header class="pb-gutter-sm">
+        <h2 id="delete-task-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Delete this task?</h2>
+      </header>
+      <div id="delete-task-body" class="pb-gutter-md">
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">This task will be permanently removed from your list.</p>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button id="cancel-delete-task" type="button" class="px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-low cursor-pointer">
+          <span data-design-text-token="label-lg">Cancel</span>
+        </button>
+        <button id="confirm-delete-task" type="button" class="px-gutter-md py-gutter-sm rounded bg-error text-on-error font-label text-label-lg hover:opacity-90 cursor-pointer">
+          <span data-design-text-token="label-lg">Delete task</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog id="mobile-nav-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="mobile-nav-title" class="w-full max-w-xs min-h-[1024px] m-0 bg-surface-container-lowest border-r border-outline-variant p-gutter-lg shadow-xl text-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="flex items-center justify-between pb-gutter-md border-b border-outline-variant">
+        <h2 id="mobile-nav-title" class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">TaskManager</h2>
+        <button id="close-mobile-nav-btn" type="button" aria-label="Close navigation menu" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <nav class="py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#dashboard" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Dashboard</a>
+        <a href="#tasks" class="px-gutter-md py-gutter-sm rounded bg-secondary-container text-on-secondary-container font-label text-label-lg" data-design-text-token="label-lg">Tasks</a>
+        <a href="#categories" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Categories</a>
+      </nav>
+    </dialog>
+
+    <!-- Toast -->
+    <div id="toast" role="status" hidden class="fixed bottom-6 right-6 z-50 bg-inverse-surface text-inverse-on-surface px-gutter-md py-gutter-sm rounded shadow-lg flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-title-md text-inverse-primary" aria-hidden="true">check_circle</span>
+      <span id="toast-message" class="font-label text-label-lg" data-design-text-token="label-lg">Task updated</span>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const userMenuBtn = document.getElementById('user-menu-btn');
+      const userMenuDropdown = document.getElementById('user-menu-dropdown');
+      const mobileNavBtn = document.getElementById('mobile-nav-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      const closeMobileNavBtn = document.getElementById('close-mobile-nav-btn');
+      const deleteModal = document.getElementById('delete-task-modal');
+      const cancelDelete = document.getElementById('cancel-delete-task');
+      const confirmDelete = document.getElementById('confirm-delete-task');
+      const searchInput = document.getElementById('search-tasks-input');
+      const filterStatus = document.getElementById('filter-status');
+      const filterPriority = document.getElementById('filter-priority');
+      const filterCategory = document.getElementById('filter-category');
+      const filterOverdue = document.getElementById('filter-overdue');
+      const clearBtn = document.getElementById('clear-filters-btn');
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      let pendingRow = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 2400);
+      }
+
+      function applyFilters() {
+        const q = searchInput.value.trim().toLowerCase();
+        const st = filterStatus.value;
+        const pr = filterPriority.value;
+        const cat = filterCategory.value;
+        const ov = filterOverdue.checked;
+
+        document.querySelectorAll('#tasks-table .task-row').forEach((row) => {
+          const title = row.querySelector('.task-title').textContent.toLowerCase();
+          const matchQ = !q || title.includes(q);
+          const matchSt = st === 'all' || row.dataset.status === st;
+          const matchPr = pr === 'all' || row.dataset.priority === pr;
+          const matchCat = cat === 'all' || row.dataset.category === cat;
+          const matchOv = !ov || row.dataset.overdue === 'true';
+          row.hidden = !(matchQ && matchSt && matchPr && matchCat && matchOv);
+        });
+      }
+
+      [searchInput, filterStatus, filterPriority, filterCategory, filterOverdue].forEach((el) => {
+        el.addEventListener('input', applyFilters);
+        el.addEventListener('change', applyFilters);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterStatus.value = 'all';
+        filterPriority.value = 'all';
+        filterCategory.value = 'all';
+        filterOverdue.checked = false;
+        applyFilters();
+      });
+
+      userMenuBtn.addEventListener('click', () => {
+        const isHidden = userMenuDropdown.hidden;
+        userMenuDropdown.hidden = !isHidden;
+        userMenuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+      mobileNavBtn.addEventListener('click', () => mobileNavDrawer.showModal());
+      closeMobileNavBtn.addEventListener('click', () => mobileNavDrawer.close());
+
+      document.querySelectorAll('.delete-task-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pendingRow = btn.closest('.task-row');
+          deleteModal.showModal();
+        });
+      });
+
+      cancelDelete.addEventListener('click', () => deleteModal.close());
+      confirmDelete.addEventListener('click', () => {
+        if (pendingRow) pendingRow.remove();
+        deleteModal.close();
+        showToast('Task deleted');
+      });
+    })();
+  </script>
+
+
+</body></html>
