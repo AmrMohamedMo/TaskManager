@@ -2,15 +2,15 @@
 
 ## 1. In Scope (v1.0 MVP)
 
-| Area | Included |
-|------|----------|
-| Auth | Register, login, logout, session persistence, profile update, change password |
-| Tasks | Full CRUD, status, priority, due date, overdue flag |
-| Organization | Categories (CRUD, assign to tasks) |
-| Discovery | Search, filter, sort, pagination |
-| Dashboard | Summary counts |
-| Quality | Input validation, rate limiting, automated tests, linting, CI |
-| Delivery | Docker setup, deployed live demo, README, API docs |
+| Area         | Included                                                                      |
+| ------------ | ----------------------------------------------------------------------------- |
+| Auth         | Register, login, logout, session persistence, profile update, change password |
+| Tasks        | Full CRUD, status, priority, due date, overdue flag                           |
+| Organization | Categories (CRUD, assign to tasks)                                            |
+| Discovery    | Search, filter, sort, pagination                                              |
+| Dashboard    | Summary counts                                                                |
+| Quality      | Input validation, rate limiting, automated tests, linting, CI                 |
+| Delivery     | Docker setup, deployed live demo, README, API docs                            |
 
 ## 2. Out of Scope (candidates for v2.0)
 
@@ -31,13 +31,13 @@
 
 ## 4. Milestones and Deliverables
 
-| Milestone | Deliverables | Exit criteria |
-|-----------|--------------|---------------|
-| **M0: Docs and Design** | Project brief, requirements, user stories, scope, architecture diagram, ERD, API spec, wireframes | All docs reviewed and committed to `docs/` |
-| **M1: Setup and Auth** | Repo structure, ESLint, Prettier, Husky, CI pipeline, Docker, auth endpoints and pages | US-1, US-2, US-3 pass; CI green |
-| **M2: Tasks and Categories** | Task and category APIs, task UI, ownership checks | US-5 to US-9, US-11 pass |
-| **M3: Discovery and Polish** | Search, filter, sort, pagination, overdue flag, dashboard, loading and error states | US-10, US-12 to US-15 pass |
-| **M4: Release** | Test coverage target, E2E tests, deployment, Sentry, final README with screenshots | Live demo works; Definition of Done met |
+| Milestone                    | Deliverables                                                                                      | Exit criteria                              |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| **M0: Docs and Design**      | Project brief, requirements, user stories, scope, architecture diagram, ERD, API spec, wireframes | All docs reviewed and committed to `docs/` |
+| **M1: Setup and Auth**       | Repo structure, ESLint, Prettier, Husky, CI pipeline, Docker, auth endpoints and pages            | US-1, US-2, US-3 pass; CI green            |
+| **M2: Tasks and Categories** | Task and category APIs, task UI, ownership checks                                                 | US-5 to US-9, US-11 pass                   |
+| **M3: Discovery and Polish** | Search, filter, sort, pagination, overdue flag, dashboard, loading and error states               | US-10, US-12 to US-15 pass                 |
+| **M4: Release**              | Test coverage target, E2E tests, deployment, Sentry, final README with screenshots                | Live demo works; Definition of Done met    |
 
 ## 5. Workflow Rules
 

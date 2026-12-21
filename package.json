@@ -5,7 +5,8 @@
   "description": "Full-stack task management app (MERN)",
   "scripts": {
     "format": "prettier --write .",
-    "prepare": "husky"
+    "prepare": "husky",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",

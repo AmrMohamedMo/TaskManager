@@ -2,16 +2,16 @@
 
 ## 1. Sitemap and Routes
 
-| Route | Page | Access | Stories |
-|-------|------|--------|---------|
-| `/login` | Login | Guest only | US-2 |
-| `/register` | Register | Guest only | US-1 |
-| `/` | Dashboard (summary + recent/overdue tasks) | Protected | US-15, US-10 |
-| `/tasks` | Task list (search, filter, sort, pagination) | Protected | US-6, US-12, US-13, US-14 |
-| `/tasks/:id` | Task details (opens as a drawer or page) | Protected | US-6, US-7, US-8, US-9 |
-| `/categories` | Manage categories | Protected | US-11 |
-| `/profile` | Profile and password | Protected | US-4 |
-| `*` | 404 page | Public | |
+| Route         | Page                                         | Access     | Stories                   |
+| ------------- | -------------------------------------------- | ---------- | ------------------------- |
+| `/login`      | Login                                        | Guest only | US-2                      |
+| `/register`   | Register                                     | Guest only | US-1                      |
+| `/`           | Dashboard (summary + recent/overdue tasks)   | Protected  | US-15, US-10              |
+| `/tasks`      | Task list (search, filter, sort, pagination) | Protected  | US-6, US-12, US-13, US-14 |
+| `/tasks/:id`  | Task details (opens as a drawer or page)     | Protected  | US-6, US-7, US-8, US-9    |
+| `/categories` | Manage categories                            | Protected  | US-11                     |
+| `/profile`    | Profile and password                         | Protected  | US-4                      |
+| `*`           | 404 page                                     | Public     |                           |
 
 Rules: unauthenticated users hitting a protected route are redirected to `/login`; logged-in users hitting `/login` or `/register` are redirected to `/`.
 
@@ -67,6 +67,7 @@ flowchart TD
 |                                                          |
 +----------------------------------------------------------+
 ```
+
 On mobile: the nav collapses into a hamburger menu.
 
 ### 3.3 Dashboard
@@ -136,6 +137,7 @@ No-results state: "No tasks match your filters." + "Clear filters" button.
 | Personal      (5 tasks)                [Rename] [Delete] |
 +----------------------------------------------------------+
 ```
+
 Delete confirmation: "Tasks in this category will become uncategorized."
 
 ### 3.7 Profile
@@ -155,38 +157,38 @@ Delete confirmation: "Tasks in this category will become uncategorized."
 
 ## 4. UI States (required for every data-driven screen)
 
-| State | Behavior |
-|-------|----------|
-| Loading | Skeleton rows or spinner; buttons disabled while submitting |
-| Empty | Friendly message and a clear next action |
-| Error | Inline message with a "Retry" action |
-| Success | Short toast (e.g. "Task created") |
-| Validation | Inline message under the field, shown on blur and submit |
+| State      | Behavior                                                    |
+| ---------- | ----------------------------------------------------------- |
+| Loading    | Skeleton rows or spinner; buttons disabled while submitting |
+| Empty      | Friendly message and a clear next action                    |
+| Error      | Inline message with a "Retry" action                        |
+| Success    | Short toast (e.g. "Task created")                           |
+| Validation | Inline message under the field, shown on blur and submit    |
 
 ## 5. Component Inventory
 
-| Component | Used in |
-|-----------|---------|
-| `AppLayout`, `Navbar`, `ProtectedRoute` | All protected pages |
-| `Button`, `Input`, `Select`, `Modal`, `ConfirmDialog`, `Toast` | Everywhere |
-| `TaskCard` / `TaskRow`, `TaskForm`, `TaskFilters`, `Pagination` | Tasks |
-| `StatusBadge`, `PriorityBadge`, `OverdueFlag` | Tasks, dashboard |
-| `StatCard` | Dashboard |
-| `CategoryForm`, `CategoryList` | Categories |
-| `EmptyState`, `Skeleton`, `ErrorMessage` | Everywhere |
+| Component                                                       | Used in             |
+| --------------------------------------------------------------- | ------------------- |
+| `AppLayout`, `Navbar`, `ProtectedRoute`                         | All protected pages |
+| `Button`, `Input`, `Select`, `Modal`, `ConfirmDialog`, `Toast`  | Everywhere          |
+| `TaskCard` / `TaskRow`, `TaskForm`, `TaskFilters`, `Pagination` | Tasks               |
+| `StatusBadge`, `PriorityBadge`, `OverdueFlag`                   | Tasks, dashboard    |
+| `StatCard`                                                      | Dashboard           |
+| `CategoryForm`, `CategoryList`                                  | Categories          |
+| `EmptyState`, `Skeleton`, `ErrorMessage`                        | Everywhere          |
 
 ## 6. Visual Design Guidelines
 
-| Item | Decision |
-|------|----------|
-| Style | Clean, minimal, plenty of whitespace |
-| Font | Inter (system font fallback) |
-| Primary color | One brand color (e.g. indigo) for actions |
-| Status colors | To do: gray; In progress: blue; Done: green |
-| Priority colors | Low: gray; Medium: amber; High: red |
-| Overdue | Red text and icon, not color alone (accessibility) |
-| Responsive breakpoints | Mobile < 640px, Tablet 640 to 1024px, Desktop > 1024px |
-| Accessibility | Semantic HTML, visible focus states, labels on all inputs, contrast ratio of at least 4.5:1 |
+| Item                   | Decision                                                                                    |
+| ---------------------- | ------------------------------------------------------------------------------------------- |
+| Style                  | Clean, minimal, plenty of whitespace                                                        |
+| Font                   | Inter (system font fallback)                                                                |
+| Primary color          | One brand color (e.g. indigo) for actions                                                   |
+| Status colors          | To do: gray; In progress: blue; Done: green                                                 |
+| Priority colors        | Low: gray; Medium: amber; High: red                                                         |
+| Overdue                | Red text and icon, not color alone (accessibility)                                          |
+| Responsive breakpoints | Mobile < 640px, Tablet 640 to 1024px, Desktop > 1024px                                      |
+| Accessibility          | Semantic HTML, visible focus states, labels on all inputs, contrast ratio of at least 4.5:1 |
 
 ## 7. Figma Workflow (recommended, 1 to 2 hours)
 
