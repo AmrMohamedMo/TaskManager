@@ -211,10 +211,21 @@ paths:
       summary: List tasks with search, filter, sort and pagination
       security: [{ cookieAuth: [] }]
       parameters:
-        - { name: q, in: query, schema: { type: string }, description: Search in title and description }
+        - {
+            name: q,
+            in: query,
+            schema: { type: string },
+            description: Search in title and description,
+          }
         - { name: status, in: query, schema: { $ref: '#/components/schemas/Status' } }
         - { name: priority, in: query, schema: { $ref: '#/components/schemas/Priority' } }
-        - { name: category, in: query, schema: { type: string }, description: Category id, or `none` for uncategorized }
+        - {
+            name: category,
+            in: query,
+            schema: { type: string },
+            description: Category id,
+            or `none` for uncategorized,
+          }
         - { name: overdue, in: query, schema: { type: boolean } }
         - name: sortBy
           in: query
@@ -223,7 +234,11 @@ paths:
           in: query
           schema: { type: string, enum: [asc, desc], default: desc }
         - { name: page, in: query, schema: { type: integer, minimum: 1, default: 1 } }
-        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 50, default: 10 } }
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 50, default: 10 },
+          }
       responses:
         '200':
           description: OK
@@ -448,7 +463,8 @@ components:
           properties:
             code:
               type: string
-              enum: [VALIDATION_ERROR, UNAUTHORIZED, NOT_FOUND, CONFLICT, RATE_LIMITED, INTERNAL_ERROR]
+              enum:
+                [VALIDATION_ERROR, UNAUTHORIZED, NOT_FOUND, CONFLICT, RATE_LIMITED, INTERNAL_ERROR]
             message: { type: string }
             details:
               type: array
