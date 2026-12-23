@@ -1,19 +1,35 @@
-import express from 'express';
 import mongoose from 'mongoose';
+import app from './app.js';
+import { env } from './config/env.js';
+import { connectDB } from './config/db.js';
+import { logger } from './utils/logger.js';
 
-const app = express();
-const PORT = process.env.PORT || 5000;
+async function start() {
+  await connectDB();
 
-app.get('/health', (_req, res) => {
-  res.json({
-    status: 'ok',
-    db: mongoose.connection.readyState === 1 ? 'connected' : 'disconnected',
+  const server = app.listen(env.PORT, () => {
+    logger.info(`Server listening on port ${env.PORT} (${env.NODE_ENV})`);
   });
+
+  const shutdown = (signal) => {
+    logger.info(`${signal} received, shutting down`);
+    server.close(async () => {
+      await mongoose.connection.close();
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 10_000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+}
+
+process.on('unhandledRejection', (reason) => {
+  logger.error({ err: reason }, 'Unhandled rejection');
+  process.exit(1);
 });
 
-mongoose
-  .connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB connected'))
-  .catch((err) => console.error('MongoDB connection error:', err.message));
-
-app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+start().catch((err) => {
+  logger.error({ err }, 'Failed to start server');
+  process.exit(1);
+});

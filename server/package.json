@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "dev": "nodemon --legacy-watch src/server.js",
-    "start": "node src/server.js"
+    "dev": "nodemon --legacy-watch --exec \"node --env-file=../.env\" src/server.js",
+    "start": "node --env-file=../.env src/server.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -15,7 +15,14 @@
     "nodemon": "^3.1.14"
   },
   "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
     "express": "^5.3.0",
-    "mongoose": "^9.13.6"
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "mongoose": "^9.13.6",
+    "pino": "^10.4.0",
+    "pino-http": "^11.0.0",
+    "zod": "^4.6.7"
   }
 }
