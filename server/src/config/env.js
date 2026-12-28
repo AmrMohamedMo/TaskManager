@@ -6,7 +6,7 @@ const schema = z
     PORT: z.coerce.number().int().positive().default(5000),
     MONGODB_URI: z.string().min(1),
     JWT_SECRET: z.string().min(32, 'JWT_SECRET must be at least 32 characters'),
-    JWT_EXPIRES_IN: z.string().default('7d'),
+    JWT_EXPIRES_DAYS: z.coerce.number().int().positive().default(7),
     CLIENT_URL: z.string().url(),
   })
   .superRefine((env, ctx) => {
