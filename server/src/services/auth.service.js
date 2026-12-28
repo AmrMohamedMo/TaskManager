@@ -15,7 +15,12 @@ const SALT_ROUNDS = 10;
   // مهم: الـ Hashing مش Encryption؛ مش بنقدر نرجع منه كلمة المرور الأصلية.
 
       // أما لو حصل خطأ مختلف، بنعيد رميه باستخدام:
+
+
+      الرسالة واحدة في الحالتين (إيميل غلط أو باسورد غلط)، فمفيش حد يقدر يعرف إيميل مسجّل ولا لأ. وده نفس معيار US-2.
 */
+
+const DUMMY_HASH = bcrypt.hashSync('timing-attack-dummy-password', SALT_ROUNDS);
 
 export async function registerUser({ name, email, password }) {
   const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
@@ -27,4 +32,16 @@ export async function registerUser({ name, email, password }) {
     }
     throw err;
   }
+}
+
+export async function loginUser({ email, password }) {
+  const user = await User.findOne({ email }).select('+passwordHash');
+
+  const isValid = await bcrypt.compare(password, user?.passwordHash ?? DUMMY_HASH);
+
+  if (!user || !isValid) {
+    throw new AppError(401, 'UNAUTHORIZED', 'Invalid email or password');
+  }
+
+  return user;
 }
