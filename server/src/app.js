@@ -34,11 +34,11 @@ app.get('/health', (_req, res) => {
   res.status(dbConnected ? 200 : 503).json({
     status: dbConnected ? 'ok' : 'degraded',
     db: dbConnected ? 'connected' : 'disconnected',
-    uptime: Math.round(process.uptime),
+    uptime: Math.round(process.uptime()),
   });
 });
 
-app.use('api/v1', apiLimiter, apiRouter);
+app.use('/api/v1', apiLimiter, apiRouter);
 app.use(notFound);
 app.use(errorHandler);
 
