@@ -35,6 +35,8 @@ services:
     volumes:
       - ./client:/app
       - /app/node_modules
+    environment:
+      VITE_API_PROXY_TARGET: http://server:5000
 
 volumes:
   mongo_data:

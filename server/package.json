@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "lint": "eslint .",
-    "dev": "nodemon --legacy-watch --exec \"node --env-file=../.env\" src/server.js",
-    "start": "node --env-file=../.env src/server.js",
+    "dev": "nodemon --legacy-watch src/server.js",
+    "start": "node src/server.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "dev:local": "nodemon --env-file=../.env src/server.js"
