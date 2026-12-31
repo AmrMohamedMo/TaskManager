@@ -1,102 +1,52 @@
-import { useState } from 'react';
-import heroImg from './assets/hero.png';
-import reactLogo from './assets/react.svg';
-import viteLogo from './assets/vite.svg';
-import './App.css';
+import { CheckCircle2 } from 'lucide-react';
 
-function App() {
-  const [count, setCount] = useState(0);
-
+export default function App() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main className="min-h-screen flex items-center justify-center px-page-margin py-gutter-xl">
+      <section className="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <header className="flex items-center gap-gutter-sm">
+          <span className="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+            <CheckCircle2 aria-hidden="true" size={20} />
+          </span>
+          <h1 className="font-headline text-headline-md">TaskManager</h1>
+        </header>
+
+        <p className="text-body-md text-on-surface-variant">
+          Design tokens check. If you can see the indigo button and the badges below, Tailwind is
+          wired to the Stitch design.
+        </p>
+
+        <label className="flex flex-col gap-gutter-xs">
+          <span className="text-label-md">Email</span>
+          <input
+            type="email"
+            placeholder="ahmed@taskmanager.app"
+            className="w-full rounded border border-outline bg-surface-container-lowest px-gutter-md py-gutter-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
+          />
+        </label>
+
+        <div className="flex flex-wrap gap-gutter-sm text-label-md">
+          <span className="rounded-full px-gutter-sm py-gutter-xs bg-info-container text-on-info-container">
+            In progress
+          </span>
+          <span className="rounded-full px-gutter-sm py-gutter-xs bg-success-container text-on-success-container">
+            Done
+          </span>
+          <span className="rounded-full px-gutter-sm py-gutter-xs bg-warning-container text-on-warning-container">
+            Medium
+          </span>
+          <span className="rounded-full px-gutter-sm py-gutter-xs bg-error-container text-on-error-container">
+            Overdue
+          </span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button type="button" className="counter" onClick={() => setCount((count) => count + 1)}>
-          Count is {count}
+
+        <button
+          type="button"
+          className="rounded bg-primary px-gutter-md py-gutter-sm text-label-lg text-on-primary hover:bg-primary-container"
+        >
+          Primary button
         </button>
       </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg className="button-icon" role="presentation" aria-hidden="true">
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   );
 }
-
-export default App;
